@@ -3,38 +3,28 @@
 #include <string>
 using namespace std;
 
-class CourseRegistration {
-public:
-    int regID;
-    string studentName;
-    string courseCode;
-    bool isOccupied;
-
-    CourseRegistration() {
-        regID = -1;
-        studentName = "";
-        courseCode = "";
-        isOccupied = false;
-    }
-
-    CourseRegistration(int id, string name, string code) {
-        regID = id;
-        studentName = name;
-        courseCode = code;
-        isOccupied = true;
-    }
-};
-
 class CourseHashTable {
 private:
     static const int TABLE_SIZE = 10;
-    CourseRegistration table[TABLE_SIZE];
+    int regID[TABLE_SIZE];
+    string studentName[TABLE_SIZE];
+    string courseCode[TABLE_SIZE];
+    bool isOccupied[TABLE_SIZE];
 
-    int hashFunction(int regID) {
-        return regID % TABLE_SIZE;
+    int hashFunction(int id) {
+        return id % TABLE_SIZE;
     }
 
 public:
+    CourseHashTable() {
+        for (int i = 0; i < TABLE_SIZE; i++) {
+            regID[i] = -1;
+            studentName[i] = "";
+            courseCode[i] = "";
+            isOccupied[i] = false;
+        }
+    }
+
     void insertRegistration(int id, string name, string code) {
         int index = hashFunction(id);
         int probes = 0;
@@ -42,7 +32,7 @@ public:
         cout << "Inserting Reg ID " << id << " (" << name << ", " << code
              << ") -> Hash(" << id << ") = " << id << " % " << TABLE_SIZE << " = " << index;
 
-        while (table[index].isOccupied) {
+        while (isOccupied[index]) {
             cout << " [Collision at " << index << "]";
             index = (index + 1) % TABLE_SIZE;
             probes++;
@@ -52,7 +42,11 @@ public:
             }
         }
 
-        table[index] = CourseRegistration(id, name, code);
+        regID[index] = id;
+        studentName[index] = name;
+        courseCode[index] = code;
+        isOccupied[index] = true;
+
         if (probes > 0) {
             cout << " -> Placed at Index " << index << " (Linear Probing)" << endl;
         } else {
@@ -71,11 +65,11 @@ public:
         cout << "----------------------------------------------------------------" << endl;
 
         for (int i = 0; i < TABLE_SIZE; i++) {
-            if (table[i].isOccupied) {
+            if (isOccupied[i]) {
                 cout << left << setw(8) << i
-                     << setw(18) << table[i].regID
-                     << setw(18) << table[i].studentName
-                     << setw(16) << table[i].courseCode << endl;
+                     << setw(18) << regID[i]
+                     << setw(18) << studentName[i]
+                     << setw(16) << courseCode[i] << endl;
             } else {
                 cout << left << setw(8) << i
                      << setw(18) << "[Empty]"

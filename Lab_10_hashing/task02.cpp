@@ -3,38 +3,28 @@
 #include <string>
 using namespace std;
 
-class Book {
-public:
-    int bookID;
-    string bookTitle;
-    string authorName;
-    bool isOccupied;
-
-    Book() {
-        bookID = -1;
-        bookTitle = "";
-        authorName = "";
-        isOccupied = false;
-    }
-
-    Book(int id, string title, string author) {
-        bookID = id;
-        bookTitle = title;
-        authorName = author;
-        isOccupied = true;
-    }
-};
-
 class LibraryHashTable {
 private:
     static const int TABLE_SIZE = 10;
-    Book table[TABLE_SIZE];
+    int bookID[TABLE_SIZE];
+    string bookTitle[TABLE_SIZE];
+    string authorName[TABLE_SIZE];
+    bool isOccupied[TABLE_SIZE];
 
-    int hashFunction(int bookID) {
-        return bookID % TABLE_SIZE;
+    int hashFunction(int id) {
+        return id % TABLE_SIZE;
     }
 
 public:
+    LibraryHashTable() {
+        for (int i = 0; i < TABLE_SIZE; i++) {
+            bookID[i] = -1;
+            bookTitle[i] = "";
+            authorName[i] = "";
+            isOccupied[i] = false;
+        }
+    }
+
     void insertBook(int id, string title, string author) {
         int index = hashFunction(id);
         int probes = 0;
@@ -42,7 +32,7 @@ public:
         cout << "Inserting Book ID " << id << " (" << title << ") -> Hash("
              << id << ") = " << id << " % " << TABLE_SIZE << " = " << index;
 
-        while (table[index].isOccupied) {
+        while (isOccupied[index]) {
             cout << " [Collision at " << index << "]";
             index = (index + 1) % TABLE_SIZE;
             probes++;
@@ -52,7 +42,11 @@ public:
             }
         }
 
-        table[index] = Book(id, title, author);
+        bookID[index] = id;
+        bookTitle[index] = title;
+        authorName[index] = author;
+        isOccupied[index] = true;
+
         if (probes > 0) {
             cout << " -> Placed at Index " << index << " (Linear Probing)" << endl;
         } else {
@@ -71,11 +65,11 @@ public:
         cout << "----------------------------------------------------------------------" << endl;
 
         for (int i = 0; i < TABLE_SIZE; i++) {
-            if (table[i].isOccupied) {
+            if (isOccupied[i]) {
                 cout << left << setw(8) << i
-                     << setw(11) << table[i].bookID
-                     << setw(28) << table[i].bookTitle
-                     << setw(20) << table[i].authorName << endl;
+                     << setw(11) << bookID[i]
+                     << setw(28) << bookTitle[i]
+                     << setw(20) << authorName[i] << endl;
             } else {
                 cout << left << setw(8) << i
                      << setw(11) << "[Empty]"

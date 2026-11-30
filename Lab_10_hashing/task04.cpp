@@ -3,38 +3,28 @@
 #include <string>
 using namespace std;
 
-class Order {
-public:
-    int orderID;
-    string customerName;
-    string productName;
-    bool isOccupied;
-
-    Order() {
-        orderID = -1;
-        customerName = "";
-        productName = "";
-        isOccupied = false;
-    }
-
-    Order(int id, string customer, string product) {
-        orderID = id;
-        customerName = customer;
-        productName = product;
-        isOccupied = true;
-    }
-};
-
 class OrderHashTable {
 private:
     static const int TABLE_SIZE = 10;
-    Order table[TABLE_SIZE];
+    int orderID[TABLE_SIZE];
+    string customerName[TABLE_SIZE];
+    string productName[TABLE_SIZE];
+    bool isOccupied[TABLE_SIZE];
 
-    int hashFunction(int orderID) {
-        return orderID % TABLE_SIZE;
+    int hashFunction(int id) {
+        return id % TABLE_SIZE;
     }
 
 public:
+    OrderHashTable() {
+        for (int i = 0; i < TABLE_SIZE; i++) {
+            orderID[i] = -1;
+            customerName[i] = "";
+            productName[i] = "";
+            isOccupied[i] = false;
+        }
+    }
+
     void insertOrder(int id, string customer, string product) {
         int index = hashFunction(id);
         int probes = 0;
@@ -42,7 +32,7 @@ public:
         cout << "Inserting Order ID " << id << " (" << customer << ", " << product
              << ") -> Hash(" << id << ") = " << id << " % " << TABLE_SIZE << " = " << index;
 
-        while (table[index].isOccupied) {
+        while (isOccupied[index]) {
             cout << " [Collision at " << index << "]";
             index = (index + 1) % TABLE_SIZE;
             probes++;
@@ -52,7 +42,11 @@ public:
             }
         }
 
-        table[index] = Order(id, customer, product);
+        orderID[index] = id;
+        customerName[index] = customer;
+        productName[index] = product;
+        isOccupied[index] = true;
+
         if (probes > 0) {
             cout << " -> Placed at Index " << index << " (Linear Probing)" << endl;
         } else {
@@ -71,11 +65,11 @@ public:
         cout << "----------------------------------------------------------------" << endl;
 
         for (int i = 0; i < TABLE_SIZE; i++) {
-            if (table[i].isOccupied) {
+            if (isOccupied[i]) {
                 cout << left << setw(8) << i
-                     << setw(14) << table[i].orderID
-                     << setw(18) << table[i].customerName
-                     << setw(18) << table[i].productName << endl;
+                     << setw(14) << orderID[i]
+                     << setw(18) << customerName[i]
+                     << setw(18) << productName[i] << endl;
             } else {
                 cout << left << setw(8) << i
                      << setw(14) << "[Empty]"

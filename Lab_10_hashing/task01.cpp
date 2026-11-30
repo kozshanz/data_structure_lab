@@ -3,47 +3,36 @@
 #include <string>
 using namespace std;
 
-class Patient {
-public:
-    int patientID;
-    string patientName;
-    string disease;
-    bool isOccupied;
-
-    Patient() {
-        patientID = -1;
-        patientName = "";
-        disease = "";
-        isOccupied = false;
-    }
-
-    Patient(int id, string name, string dis) {
-        patientID = id;
-        patientName = name;
-        disease = dis;
-        isOccupied = true;
-    }
-};
-
 class HospitalHashTable {
 private:
     static const int TABLE_SIZE = 10;
-    Patient table[TABLE_SIZE];
+    int patientID[TABLE_SIZE];
+    string patientName[TABLE_SIZE];
+    string disease[TABLE_SIZE];
+    bool isOccupied[TABLE_SIZE];
 
-    int hashFunction(int patientID) {
-        return patientID % TABLE_SIZE;
+    int hashFunction(int id) {
+        return id % TABLE_SIZE;
     }
 
 public:
-    void insertPatient(int id, string name, string disease) {
+    HospitalHashTable() {
+        for (int i = 0; i < TABLE_SIZE; i++) {
+            patientID[i] = -1;
+            patientName[i] = "";
+            disease[i] = "";
+            isOccupied[i] = false;
+        }
+    }
+
+    void insertPatient(int id, string name, string dis) {
         int index = hashFunction(id);
-        int originalIndex = index;
         int probes = 0;
 
-        cout << "Inserting Patient ID " << id << " (" << name << ", " << disease
+        cout << "Inserting Patient ID " << id << " (" << name << ", " << dis
              << ") -> Hash(" << id << ") = " << id << " % " << TABLE_SIZE << " = " << index;
 
-        while (table[index].isOccupied) {
+        while (isOccupied[index]) {
             cout << " [Collision at " << index << "]";
             index = (index + 1) % TABLE_SIZE;
             probes++;
@@ -53,7 +42,11 @@ public:
             }
         }
 
-        table[index] = Patient(id, name, disease);
+        patientID[index] = id;
+        patientName[index] = name;
+        disease[index] = dis;
+        isOccupied[index] = true;
+
         if (probes > 0) {
             cout << " -> Placed at Index " << index << " (Linear Probing)" << endl;
         } else {
@@ -72,11 +65,11 @@ public:
         cout << "------------------------------------------------------------" << endl;
 
         for (int i = 0; i < TABLE_SIZE; i++) {
-            if (table[i].isOccupied) {
+            if (isOccupied[i]) {
                 cout << left << setw(8) << i
-                     << setw(14) << table[i].patientID
-                     << setw(18) << table[i].patientName
-                     << setw(18) << table[i].disease << endl;
+                     << setw(14) << patientID[i]
+                     << setw(18) << patientName[i]
+                     << setw(18) << disease[i] << endl;
             } else {
                 cout << left << setw(8) << i
                      << setw(14) << "[Empty]"
