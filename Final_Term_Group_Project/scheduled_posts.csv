@@ -1,0 +1,11 @@
+id,author,body,hashtags,engagement,timestamp
+104,Hamza_Sec,Why #ZeroTrust architecture matters in modern #CloudSecurity.,zerotrust;cloudsecurity;cybersecurity,0,1010
+102,Bilal_Dev,Implementing a lock-free queue in #Cpp17 for #Systems programming!,cpp17;systems;dsa,0,1020
+107,Nadia_UX,Clean #CLI design principles for developer #Productivity tools.,cli;productivity;cpp17,0,1045
+109,Hira_Web,Understanding #HashMaps and separate chaining collisions. #DSA,hashmaps;dsa;algorithms,0,1065
+105,Sana_DSA,Binary #Heaps and #PriorityQueues make scheduling O(log n)!,heaps;priorityqueues;dsa,0,1090
+106,Omar_ML,Benchmarking #Transformers vs #RNNs on sequence tasks. #AI,transformers;rnns;ai,0,1340
+103,Zara_Data,Top 5 #DataScience visualization tips using #Python and #Analytics.,datascience;python;analytics,0,1250
+108,Tariq_Cloud,Scaling #Microservices with #Kubernetes and #DevOps pipelines.,microservices;kubernetes;devops,0,1210
+101,Ayesha_AI,Exploring #NeuralNetworks and #DeepLearning optimizations for edge devices.,neuralnetworks;deeplearning;ai,0,1180
+110,Usman_AI,Building #GenerativeAI agents with structured #Algorithms.,generativeai;algorithms;ai,0,1400
