@@ -1,0 +1,8 @@
+id,author,body,hashtags,engagement,timestamp
+1,Ayesha_AI,Welcome to our #AI and #MachineLearning study group!,ai;machinelearning,342,820
+2,Bilal_Dev,Why #Cpp17 remains king for low-latency #Systems.,cpp17;systems,518,860
+3,Sana_DSA,Visualizing #MergeSort divide-and-conquer in #DSA lab.,mergesort;dsa;algorithms,410,895
+4,Zara_Data,Cleaning messy #CSV datasets before #Analytics modeling.,csv;analytics;datascience,275,910
+5,Omar_ML,Fine-tuning #AI models on custom #Python benchmarks.,ai;python;machinelearning,629,940
+6,Hira_Web,Why O(1) #HashMaps power real-time #Hashtag trending engines.,hashmaps;hashtag;dsa,490,965
+7,Hamza_Sec,Securing #DevOps CI/CD pipelines against supply-chain attacks.,devops;cybersecurity,198,980
